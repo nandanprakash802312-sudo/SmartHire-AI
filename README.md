@@ -1,146 +1,147 @@
-# SmartHire AI 🚀
+# SmartHire AI – AI-Powered Recruitment Platform
 
-A full-stack AI-powered recruitment platform built with **React + Node.js/Express + MongoDB** — pure JavaScript, zero TypeScript.
+An intelligent recruitment management platform designed to simplify and improve the hiring process using AI-powered resume screening, candidate evaluation, and recruitment analytics.
 
-## Features
+## 🚀 About the Project
 
-| Module | Description |
+SmartHire AI is a full-stack web application that helps recruiters and HR teams manage candidates, job openings, resumes, interviews, and recruitment activities from one centralized dashboard.
+
+The platform aims to make recruitment more efficient by organizing candidate information and supporting AI-assisted screening and evaluation.
+
+## ✨ Key Features
+
+- **Dashboard:** Overview of recruitment activities and statistics.
+- **Candidate Management:** Add, view, and manage candidate profiles.
+- **Job Management:** Create and manage job openings.
+- **Resume Management:** Upload and organize candidate resumes.
+- **AI Resume Screening:** Support for automated resume parsing and candidate evaluation.
+- **Interview Management:** Manage interview schedules and candidate progress.
+- **Recruitment Pipeline:** Track candidates through different hiring stages.
+- **Analytics & Reports:** View recruitment insights and performance data.
+- **Admin Panel:** Manage platform users and administrative activities.
+- **Authentication:** Role-based access for Admin, HR, and Recruiter users.
+
+## 🛠️ Tech Stack
+
+| Area | Technologies |
 |---|---|
-| 🔐 Auth | JWT login, role-based access (admin / hr / recruiter) |
-| 📄 Resume Upload | PDF / DOCX / TXT parsing, auto candidate creation |
-| 👥 Candidates | Full CRUD, bulk status update, filtering & sorting |
-| 🤖 AI Screening | Rule-based scoring engine (Skills 35%, Exp 30%, Edu 15%, ATS 20%) |
-| 📊 Analytics | Charts: trends, score distribution, pipeline, top skills |
-| 📋 Reports | Generate & view candidate / screening reports |
-| ⚙️ Admin | User management, system stats |
+| Frontend | React.js, JavaScript |
+| Styling | Tailwind CSS |
+| Build Tool | Vite |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| API | REST API |
+| Version Control | Git & GitHub |
 
----
+## 📁 Project Structure
 
-## Quick Start
+```text
+SmartHire-AI/
+│
+├── Smarthire/
+│   ├── client/
+│   │   ├── src/
+│   │   │   ├── api/
+│   │   │   ├── components/
+│   │   │   ├── hooks/
+│   │   │   ├── pages/
+│   │   │   └── styles/
+│   │   ├── package.json
+│   │   └── vite.config.js
+│   │
+│   ├── server/
+│   │   ├── src/
+│   │   │   ├── config/
+│   │   │   ├── controllers/
+│   │   │   ├── middleware/
+│   │   │   ├── models/
+│   │   │   ├── routes/
+│   │   │   └── utils/
+│   │   ├── .env.example
+│   │   └── package.json
+│   │
+│   └── README.md
+│
+├── .gitignore
+└── README.md
+```
 
-### Local Development
+## ⚙️ Installation & Setup
 
-**Prerequisites:** Node.js 18+, MongoDB running on localhost:27017
+### 1. Clone the Repository
 
 ```bash
-# ── Terminal 1: Backend ──────────────────────────
-cd smarthire/server
+git clone https://github.com/nandanprakash802312-sudo/SmartHire-AI.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd SmartHire-AI/Smarthire
+```
+
+### 3. Backend Setup
+
+```bash
+cd server
 npm install
-cp .env.example .env          # edit JWT_SECRET
-npm run seed                  # load demo data
-npm run dev                   # → http://localhost:5000
+```
 
-# ── Terminal 2: Frontend ─────────────────────────
-cd smarthire/client
+Create your local environment file:
+
+```bash
+cp .env.example .env
+```
+
+Configure the required environment variables in `.env`.
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+### 4. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd SmartHire-AI/Smarthire/client
 npm install
-npm run dev                   # → http://localhost:3000
+npm run dev
 ```
+
+Open the local URL displayed by Vite in your browser.
+
+**Note:** Configure the database connection and required environment variables before running the application. Never commit real passwords, API keys, or secret credentials.
+
+## 🔐 Security
+
+- Environment variables are stored locally in `.env`.
+- `.env` files are excluded through `.gitignore`.
+- Use your own database credentials and API keys.
+- Do not use demo credentials in production.
+
+## 📸 Application Screenshots
+
+Screenshots of the dashboard, candidate management, resume screening, and analytics pages can be added here.
+
+## 🎯 Project Objective
+
+The objective of SmartHire AI is to simplify recruitment workflows, reduce manual effort, improve candidate organization, and support data-driven hiring decisions.
+
+## 👨‍💻 Developer
+
+**Nandan Prakash**
+
+B.Tech – Computer Science & Engineering
+
+GitHub: [@nandanprakash802312-sudo](https://github.com/nandanprakash802312-sudo)
+
+## 📌 Repository
+
+[SmartHire AI – GitHub Repository](https://github.com/nandanprakash802312-sudo/SmartHire-AI)
 
 ---
 
-## Environment Variables (`server/.env`)
-
-| Variable | Default | Description |
-|---|---|---|
-| `PORT` | `5000` | Server port |
-| `MONGO_URI` | `mongodb://localhost:27017/smarthire` | MongoDB connection string |
-| `JWT_SECRET` | *(required)* | Min 32-char secret for JWT signing |
-| `JWT_EXPIRE` | `7d` | Token expiry |
-| `CLIENT_URL` | `http://localhost:3000` | CORS allowed origin |
-| `MAX_FILE_SIZE` | `10485760` | Max upload size (bytes) |
-
----
-
-## Service URLs
-
-| Service | URL |
-|---|---|
-| 🌐 Frontend | http://localhost:3000 (dev) / http://localhost (Docker) |
-| 🔌 API | http://localhost:5000/api |
-| ❤️ Health | http://localhost:5000/api/health |
-
----
-
-## Project Structure
-
-```
-smarthire/
-├── server/                     # Node.js / Express API
-│   ├── src/
-│   │   ├── index.js            # Entry point
-│   │   ├── config/db.js        # MongoDB connection
-│   │   ├── models/             # Mongoose models (User, Resume, Candidate, Report)
-│   │   ├── controllers/        # Route handlers
-│   │   ├── routes/             # Express routers
-│   │   ├── middleware/         # Auth, error handler, upload
-│   │   └── utils/              # Parser, scorer, seed
-│   ├── uploads/                # Uploaded resume files
-│   └── .env.example
-│
-├── client/                     # React + Vite + Tailwind
-│   └── src/
-│       ├── App.jsx             # Router
-│       ├── api/                # Axios + API helpers
-│       ├── hooks/              # useAuth, useApi
-│       ├── components/         # Layout, Badge, Modal, Pagination, ScoreRing
-│       └── pages/              # Dashboard, Candidates, Resumes, Upload,
-│                               # Screening, Analytics, Reports, Admin, Profile
-```
-
----
-
-## API Endpoints
-
-```
-POST   /api/auth/login
-POST   /api/auth/register
-GET    /api/auth/me
-PUT    /api/auth/profile
-
-POST   /api/resumes/upload
-GET    /api/resumes
-GET    /api/resumes/:id
-DELETE /api/resumes/:id
-POST   /api/resumes/:id/rescore
-
-GET    /api/candidates
-GET    /api/candidates/top
-GET    /api/candidates/:id
-PUT    /api/candidates/:id
-DELETE /api/candidates/:id
-POST   /api/candidates/bulk-status
-
-POST   /api/screening/screen/:candidateId
-POST   /api/screening/batch
-GET    /api/screening/templates
-
-GET    /api/analytics/dashboard
-GET    /api/analytics/skills
-GET    /api/analytics/pipeline
-
-POST   /api/reports
-GET    /api/reports
-GET    /api/reports/:id
-DELETE /api/reports/:id
-
-GET    /api/admin/stats
-GET    /api/admin/users
-POST   /api/admin/users
-PUT    /api/admin/users/:id
-DELETE /api/admin/users/:id
-```
-
----
-
-## Scoring Algorithm
-
-Scores every resume 0–100 using weighted components:
-
-| Component | Weight | How |
-|---|---|---|
-| **Skills** | 35% | Keyword count + job-description match + proficiency |
-| **Experience** | 30% | Years + number of roles + title relevance |
-| **Education** | 15% | Degree rank (PhD > Master > Bachelor > Diploma) |
-| **ATS** | 20% | Profile completeness (name, email, phone, sections) |
-
-Categories: **Highly Recommended** (≥80) · **Recommended** (≥60) · **Maybe** (≥40) · **Not Recommended** (<40)
+⭐ If you find this project interesting, consider giving the repository a star!
