@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+**/node_modules/
+.env
+.env.*
+!.env.example
+uploads/
+**/uploads/*
+mongodb-binaries/
+*.log
+dist/
+build/
+coverage/
